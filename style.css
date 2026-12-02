@@ -1,0 +1,265 @@
+:root {
+    --page: #e9ece1;
+    --paper: #fcfaf2;
+    --forest: #173a2d;
+    --ink: #162d23;
+    --muted: #48584c;
+    --line: #d6dacf;
+    --lime: #d9efaa;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 0;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--ink);
+    background-color: var(--page);
+    background-image:
+        radial-gradient(ellipse at 12% 0%, #f8f5e9, transparent 55%),
+        radial-gradient(ellipse at 100% 100%, #d0deca, transparent 58%);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+}
+
+main {
+    display: grid;
+    min-height: 100vh;
+    align-items: center;
+    padding: clamp(1rem, 4vw, 4rem);
+}
+
+.profile-card {
+    display: grid;
+    grid-template-columns: 39% minmax(0, 1fr);
+    width: 100%;
+    max-width: 65rem;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid #c2cdbf;
+    border-radius: 1.5rem;
+    background: var(--paper);
+    box-shadow: 0 1.5rem 4.5rem #203e2721, 0 0.25rem 1rem #203e2712;
+}
+
+/* The photograph fills its frame while keeping the face in view. */
+.portrait {
+    position: relative;
+    min-height: 34rem;
+    padding: 1.4rem;
+    background: linear-gradient(150deg, #2c5241, var(--forest) 68%);
+}
+
+.portrait-frame {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid #f4fff53b;
+    border-radius: 0.7rem;
+    background-color: #1e2c23;
+}
+
+.portrait-frame img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 63% 70%;
+    transform: scale(1.12);
+    transform-origin: 66% 84%;
+}
+
+.portrait::before,
+.portrait::after {
+    position: absolute;
+    z-index: 1;
+    width: 2.15rem;
+    height: 2.15rem;
+    content: "";
+    pointer-events: none;
+}
+
+.portrait::before {
+    top: 0.95rem;
+    left: 0.95rem;
+    border-top: 2px solid var(--lime);
+    border-left: 2px solid var(--lime);
+    border-top-left-radius: 0.5rem;
+}
+
+.portrait::after {
+    right: 0.95rem;
+    bottom: 0.95rem;
+    border-right: 2px solid var(--lime);
+    border-bottom: 2px solid var(--lime);
+    border-bottom-right-radius: 0.5rem;
+}
+
+.profile-content {
+    align-self: center;
+    padding: clamp(1.75rem, 4.7vw, 4.2rem);
+    text-align: left;
+}
+
+.profile-role {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0 0 1.25rem;
+    color: #355f4b;
+    font-size: 0.7rem;
+    font-weight: 750;
+    letter-spacing: 0.105em;
+    text-transform: uppercase;
+}
+
+.profile-role::before {
+    flex: 0 0 1.35rem;
+    height: 2px;
+    background-color: #7a9a68;
+    content: "";
+}
+
+h1 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.75rem, 6.6vw, 5.875rem);
+    font-weight: 400;
+    line-height: 0.94;
+    letter-spacing: -0.048em;
+}
+
+h1 span {
+    display: block;
+    color: #365f48;
+    font-style: italic;
+}
+
+.introduction {
+    max-width: 45ch;
+    margin: 1.45rem 0 0;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.65;
+    text-wrap: pretty;
+}
+
+.profile-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 2.1rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+}
+
+h2 {
+    margin: 0 0 0.6rem;
+    color: #45604e;
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.degree {
+    margin: 0;
+    font-weight: 700;
+}
+
+.university {
+    margin: 0.15rem 0 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+address {
+    font-style: normal;
+}
+
+.phone {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    color: var(--lime);
+    background-color: var(--forest);
+    font-size: 0.92rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.phone:hover {
+    border-color: #91ac76;
+    color: var(--forest);
+    background-color: var(--lime);
+}
+
+.phone:focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: 3px;
+}
+
+.phone-arrow {
+    position: relative;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+}
+
+.phone-arrow::before {
+    position: absolute;
+    top: -0.5px;
+    right: -0.5px;
+    width: 0.7rem;
+    height: 1.5px;
+    background-color: currentColor;
+    transform: rotate(-45deg);
+    transform-origin: right center;
+    content: "";
+}
+
+@media (max-width: 46rem) {
+    .profile-card {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 31rem;
+    }
+
+    .portrait {
+        min-height: 0;
+        height: clamp(15rem, 75vw, 24rem);
+        padding: 1.15rem;
+    }
+
+    .portrait-frame img {
+        object-position: 64% 82%;
+        transform: none;
+    }
+
+    h1 {
+        font-size: clamp(2.5rem, 10.7vw, 4.35rem);
+    }
+
+    .profile-details {
+        margin-top: 1.6rem;
+    }
+}
+
+@media (max-width: 26rem) {
+    .profile-details {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.15rem;
+    }
+}
